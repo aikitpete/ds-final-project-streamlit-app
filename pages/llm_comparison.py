@@ -222,7 +222,7 @@ selected = labels[idx]
 # Navigation row — left / counter / right (replaces selectbox + ALL COMPARISONS grid)
 nav_prev, nav_center, nav_next = st.columns([1, 3, 1], vertical_alignment="center")
 with nav_prev:
-    if st.button("‹  Prev", disabled=idx == 0, use_container_width=True, key="falcon_prev"):
+    if st.button("‹  Prev", disabled=idx == 0, width="stretch", key="falcon_prev"):
         st.session_state.falcon_idx = idx - 1
         st.rerun()
 with nav_center:
@@ -233,7 +233,7 @@ with nav_center:
         unsafe_allow_html=True,
     )
 with nav_next:
-    if st.button("Next  ›", disabled=idx == len(image_paths) - 1, use_container_width=True, key="falcon_next"):
+    if st.button("Next  ›", disabled=idx == len(image_paths) - 1, width="stretch", key="falcon_next"):
         st.session_state.falcon_idx = idx + 1
         st.rerun()
 

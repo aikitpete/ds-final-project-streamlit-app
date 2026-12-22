@@ -15,10 +15,20 @@ _RUNTIME_TAG = '<script src="../assets/support.js"></script>'
 
 
 @st.cache_data(show_spinner=False)
-def _document(name):
+def _cached_document(name, page_mtime, runtime_mtime):
+    """Cached by file modification time, so an edited deck shows up after a
+    redeploy without a manual reboot (the cache key changes with the file)."""
     html = (_ROOT / "pages" / name).read_text()
     runtime = (_ROOT / "assets" / "support.js").read_text()
     return html.replace(_RUNTIME_TAG, f"<script>{runtime}</script>")
+
+
+def _document(name):
+    return _cached_document(
+        name,
+        (_ROOT / "pages" / name).stat().st_mtime_ns,
+        (_ROOT / "assets" / "support.js").stat().st_mtime_ns,
+    )
 
 
 _PAGES = [

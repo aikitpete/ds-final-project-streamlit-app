@@ -283,7 +283,7 @@ else:
                        tickfont=dict(color="#4A4B47")),
         )
         fig1_event = st.plotly_chart(
-            fig1, use_container_width=True, config={"displayModeBar": False}, key=f"tl_fig1_{_rows_sig}",
+            fig1, width="stretch", config={"displayModeBar": False}, key=f"tl_fig1_{_rows_sig}",
             on_select="rerun", selection_mode=["points"],
         )
 
@@ -449,7 +449,7 @@ else:
                            zeroline=True, zerolinecolor="#71736D", zerolinewidth=1,
                            rangemode="tozero", dtick=dtick, tick0=0),
             )
-            st.plotly_chart(fig2, use_container_width=True, config={"displayModeBar": False}, key=f"tl_fig2_{_rows_sig}")
+            st.plotly_chart(fig2, width="stretch", config={"displayModeBar": False}, key=f"tl_fig2_{_rows_sig}")
     else:
         st.caption("The loaded model hasn't detected any tracked PPE item across these photos yet -- "
                    "nothing to break down by type.")
