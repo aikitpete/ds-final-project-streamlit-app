@@ -22,7 +22,7 @@ def _document(name):
 
 
 _PAGES = [
-    ("presentation", "Presentation"),
+    ("/", "Presentation"),
     ("writeup", "Write Up"),
     ("demo", "Demo"),
     ("video", "Live Video"),
