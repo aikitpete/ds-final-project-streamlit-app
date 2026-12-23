@@ -26,9 +26,8 @@ GROUPS = [
 
 _CSS = f"""<style>
 .stAppHeader, header[data-testid="stHeader"], [data-testid="stBottom"] {{ display: none !important; }}
-.stApp, .stAppViewContainer, .stMain {{ background: #141414; }}
 .stAppViewContainer {{ top: 0 !important; }}
-.stMainBlockContainer {{ padding-top: {TOP_H + 16}px !important; }}
+html body .stApp .stMainBlockContainer.block-container {{ padding-top: {TOP_H + 16}px !important; }}
 #pg-bar {{
     position: fixed; top: 0; left: 0; right: 0; height: {BAR_H}px; z-index: 10000;
     display: flex; align-items: center; gap: 20px; padding: 0 16px;

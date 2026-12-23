@@ -35,7 +35,7 @@ _FULLSCREEN_CSS = """<style>
 .stAppHeader, header[data-testid="stHeader"], [data-testid="stBottom"] { display: none !important; }
 .stApp, .stAppViewContainer, .stMain { background: #141414 !important; }
 .stAppViewContainer { top: 0 !important; }
-.stMainBlockContainer { padding: 0 !important; gap: 0 !important; max-width: 100% !important; }
+html body .stApp .stMainBlockContainer.block-container { padding: 0 !important; gap: 0 !important; max-width: 100% !important; }
 .stMainBlockContainer > div, .stVerticalBlock { gap: 0 !important; }
 iframe.stIFrame {
     position: fixed; inset: 72px 0 0 0; border: 0;
