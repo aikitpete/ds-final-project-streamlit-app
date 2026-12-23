@@ -12,8 +12,8 @@ which cannot run inside Streamlit. Keep its links and look in sync with it.
 
 import streamlit as st
 
-BAR_H = 38  # portfolio row
-NAV_H = 34  # project row
+BAR_H = 40  # portfolio row
+NAV_H = 36  # project row
 TOP_H = BAR_H + NAV_H
 
 # (url_path, label); the default page has url_path "".
@@ -25,39 +25,33 @@ GROUPS = [
 ]
 
 _CSS = f"""<style>
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 .stAppHeader, header[data-testid="stHeader"], [data-testid="stBottom"] {{ display: none !important; }}
 .stAppViewContainer {{ top: 0 !important; }}
 html body .stApp .stMainBlockContainer.block-container {{ padding-top: {TOP_H + 16}px !important; }}
-#pg-bar {{
-    position: fixed; top: 0; left: 0; right: 0; height: {BAR_H}px; z-index: 10000;
-    display: flex; align-items: center; gap: 20px; padding: 0 16px;
-    background: #161616; border-bottom: 2px solid #FFC629; color: #DED9CE;
-    font: 500 12px/1 "Space Mono", ui-monospace, Menlo, monospace; letter-spacing: .3px;
+#pg-bar, #sv-nav {{
+    position: fixed; left: 0; right: 0; display: flex; align-items: center; box-sizing: border-box;
+    padding: 0 20px; background: #141414; color: #C9CBC4; white-space: nowrap;
+    font: 500 13px/1 "IBM Plex Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
 }}
-#pg-bar a {{ color: inherit; text-decoration: none; white-space: nowrap; }}
-#pg-bar a:hover {{ color: #fff; }}
-#pg-bar .pg-home {{ color: #fff; font-weight: 700; }}
-#pg-bar .pg-home b {{ color: #FFC629; }}
-#pg-bar .pg-sep {{ width: 1px; height: 16px; background: #3A3A38; }}
-#pg-bar .pg-nav {{ display: flex; gap: 16px; align-items: center; }}
-#pg-bar .pg-nav a[aria-current] {{ color: #FFC629; text-decoration: underline; text-underline-offset: 4px; }}
-#pg-bar .pg-cta {{ margin-left: auto; background: #FFC629; color: #161616 !important; font-weight: 700; padding: 7px 12px; }}
-#pg-bar .pg-cta:hover {{ background: #fff; }}
-@media (max-width: 620px) {{ #pg-bar .pg-nav, #pg-bar .pg-sep {{ display: none; }} }}
-#sv-nav {{
-    position: fixed; top: {BAR_H}px; left: 0; right: 0; height: {NAV_H}px; z-index: 9999;
-    display: flex; align-items: center; gap: 22px; padding: 0 16px; overflow-x: auto; white-space: nowrap;
-    background: #E4E5E2; border-bottom: 1px solid #C9CBC4; color: #141414;
-    font: 600 13px/1 "IBM Plex Sans", system-ui, sans-serif; scrollbar-width: none;
-}}
+#pg-bar {{ top: 0; height: {BAR_H}px; z-index: 10000; gap: 22px; border-bottom: 1px solid #2B2C29; }}
+#sv-nav {{ top: {BAR_H}px; height: {NAV_H}px; z-index: 9999; gap: 26px; overflow-x: auto; scrollbar-width: none;
+    background: #1B1B1A; border-bottom: 1px solid #2B2C29; }}
 #sv-nav::-webkit-scrollbar {{ display: none; }}
-#sv-nav .sv-tag {{ font: 800 15px/1 "Barlow Condensed", "IBM Plex Sans", sans-serif; letter-spacing: 1px;
-    background: #EFE600; padding: 3px 8px; }}
-#sv-nav .sv-group {{ display: flex; gap: 14px; align-items: center; }}
-#sv-nav .sv-label {{ font: 500 10px/1 "Space Mono", monospace; letter-spacing: 1.5px; color: #8D8F8A; text-transform: uppercase; }}
-#sv-nav a {{ color: #141414; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }}
-#sv-nav a:hover {{ border-bottom-color: #141414; }}
-#sv-nav a[aria-current] {{ border-bottom-color: #141414; }}
+#pg-bar a, #sv-nav a {{ color: inherit; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }}
+#pg-bar a:hover, #sv-nav a:hover {{ color: #fff; }}
+#pg-bar a[aria-current], #sv-nav a[aria-current] {{ color: #fff; border-bottom-color: #FFC629; }}
+#pg-bar .pg-home {{ color: #fff; font-weight: 600; border-bottom: 0; }}
+#pg-bar .pg-home b {{ color: #FFC629; font-weight: 600; }}
+#pg-bar .pg-sep {{ width: 1px; height: 16px; background: #3A3A38; }}
+#pg-bar .pg-nav {{ display: flex; gap: 22px; align-items: center; }}
+#pg-bar .pg-cta {{ margin-left: auto; background: #FFC629; color: #141414 !important; font-weight: 600;
+    padding: 9px 14px; border-bottom: 0; }}
+#pg-bar .pg-cta:hover {{ background: #fff; }}
+#sv-nav .sv-group {{ display: flex; gap: 20px; align-items: center; }}
+#sv-nav .sv-group + .sv-group {{ padding-left: 26px; border-left: 1px solid #2B2C29; }}
+#sv-nav .sv-label {{ font-size: 10px; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; color: #6F716C; }}
+@media (max-width: 620px) {{ #pg-bar .pg-nav, #pg-bar .pg-sep {{ display: none; }} #pg-bar, #sv-nav {{ padding: 0 14px; }} }}
 </style>"""
 
 _BAR = (
@@ -74,7 +68,7 @@ _BAR = (
 
 
 def _nav(current):
-    out = ['<nav id="sv-nav" aria-label="SuperVisor pages"><span class="sv-tag">SUPERVISOR</span>']
+    out = ['<nav id="sv-nav" aria-label="SuperVisor pages">']
     for label, items in GROUPS:
         out.append(f'<span class="sv-group"><span class="sv-label">{label}</span>')
         for path, text in items:

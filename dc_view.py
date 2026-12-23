@@ -10,6 +10,8 @@ from pathlib import Path
 
 import streamlit as st
 
+import chrome
+
 _ROOT = Path(__file__).resolve().parent
 _RUNTIME_TAG = '<script src="../assets/support.js"></script>'
 
@@ -38,13 +40,13 @@ _FULLSCREEN_CSS = """<style>
 html body .stApp .stMainBlockContainer.block-container { padding: 0 !important; gap: 0 !important; max-width: 100% !important; }
 .stMainBlockContainer > div, .stVerticalBlock { gap: 0 !important; }
 iframe.stIFrame {
-    position: fixed; inset: 72px 0 0 0; border: 0;
-    width: 100% !important; height: calc(100% - 72px) !important;
+    position: fixed; inset: {top}px 0 0 0; border: 0;
+    width: 100% !important; height: calc(100% - {top}px) !important;
 }
 </style>"""
 
 def render(name):
-    st.markdown(_FULLSCREEN_CSS, unsafe_allow_html=True)
+    st.markdown(_FULLSCREEN_CSS.replace("{top}", str(chrome.TOP_H)), unsafe_allow_html=True)
     st.iframe(_document(name), height="stretch")
 
 
