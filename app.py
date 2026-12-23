@@ -2,6 +2,8 @@
 
 import streamlit as st
 
+import chrome
+
 st.set_page_config(page_title="SuperVisor — PPE Compliance", layout="wide")
 
 presentation_page = st.Page("pages/presentation.py", title="SuperVisor Presentation", default=True)
@@ -13,4 +15,9 @@ falcon_page = st.Page("pages/llm_comparison.py", title="LLM Comparison")
 historical_page = st.Page("pages/historical.py", title="Historical Data")
 performance_page = st.Page("pages/model_performance.py", title="Model Performance")
 
-st.navigation([presentation_page, writeup_page, demo_page, video_page, compare_page, falcon_page, historical_page, performance_page], position="top").run()
+page = st.navigation(
+    [presentation_page, writeup_page, demo_page, video_page, compare_page, falcon_page, historical_page, performance_page],
+    position="hidden",
+)
+chrome.render(page.url_path)
+page.run()
