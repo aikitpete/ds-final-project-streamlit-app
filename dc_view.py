@@ -48,12 +48,28 @@ _FULLSCREEN_CSS = """<style>
 .stMainBlockContainer { padding: 0 !important; gap: 0 !important; max-width: 100% !important; }
 .stMainBlockContainer > div, .stVerticalBlock { gap: 0 !important; }
 iframe.stIFrame {
-    position: fixed; inset: 0; border: 0;
-    width: 100% !important; height: 100% !important;
+    position: fixed; inset: 38px 0 0 0; border: 0;
+    width: 100% !important; height: calc(100% - 38px) !important;
 }
 #dc-nav-zone {
-    position: fixed; top: 0; left: 0; right: 0; height: 14px; z-index: 9999;
+    position: fixed; top: 38px; left: 0; right: 0; height: 14px; z-index: 9999;
 }
+#pg-bar {
+    position: fixed; top: 0; left: 0; right: 0; height: 38px; z-index: 10000;
+    display: flex; align-items: center; gap: 20px; padding: 0 16px;
+    background: #161616; border-bottom: 2px solid #FFC629; color: #DED9CE;
+    font: 500 12px/1 "Space Mono", ui-monospace, Menlo, monospace; letter-spacing: .3px;
+}
+#pg-bar a { color: inherit; text-decoration: none; white-space: nowrap; }
+#pg-bar a:hover { color: #fff; }
+#pg-bar .pg-home { color: #fff; font-weight: 700; }
+#pg-bar .pg-home b { color: #FFC629; }
+#pg-bar .pg-sep { width: 1px; height: 16px; background: #3A3A38; }
+#pg-bar .pg-nav { display: flex; gap: 16px; align-items: center; }
+#pg-bar .pg-nav a[aria-current] { color: #FFC629; text-decoration: underline; text-underline-offset: 4px; }
+#pg-bar .pg-cta { margin-left: auto; background: #FFC629; color: #161616 !important; font-weight: 700; padding: 7px 12px; }
+#pg-bar .pg-cta:hover { background: #fff; }
+@media (max-width: 620px) { #pg-bar .pg-nav, #pg-bar .pg-sep { display: none; } }
 #dc-nav {
     display: flex; gap: 1.25rem; justify-content: center; align-items: center;
     padding: 0.6rem 1rem; background: rgba(20, 20, 20, 0.92);
@@ -70,8 +86,23 @@ _NAV = '<div id="dc-nav-zone"><div id="dc-nav">' + "".join(
 ) + "</div></div>"
 
 
+# Static copy of the shared portfolio bar (https://petegerhat.com/redirect-bar.js),
+# which cannot run as a script inside Streamlit. Keep links and look in sync with it.
+_BAR = (
+    '<div id="pg-bar" role="navigation" aria-label="Portfolio">'
+    '<a class="pg-home" href="https://petegerhat.com/" target="_blank" rel="noopener"><b>&larr;</b> Peter Gerhat</a>'
+    '<span class="pg-sep"></span>'
+    '<span class="pg-nav">'
+    '<a href="https://supervisor.petegerhat.com/" target="_blank" rel="noopener" aria-current="page">SuperVisor</a>'
+    '<a href="https://anjeontok.petegerhat.com/" target="_blank" rel="noopener">AnjeonTok</a>'
+    '</span>'
+    '<a class="pg-cta" href="https://petegerhat.com/#contact" target="_blank" rel="noopener">Book a free call &rarr;</a>'
+    '</div>'
+)
+
+
 def render(name):
-    st.markdown(_FULLSCREEN_CSS + _NAV, unsafe_allow_html=True)
+    st.markdown(_FULLSCREEN_CSS + _BAR + _NAV, unsafe_allow_html=True)
     st.iframe(_document(name), height="stretch")
 
 
