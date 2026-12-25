@@ -70,7 +70,7 @@ _BAR = (
 def _nav(current):
     out = ['<nav id="sv-nav" aria-label="SuperVisor pages">']
     for label, items in GROUPS:
-        out.append(f'<span class="sv-group"><span class="sv-label">{label}</span>')
+        out.append('<span class="sv-group">')
         for path, text in items:
             here = ' aria-current="page"' if path == current else ""
             href = "/" if path == "" else f"/{path}"
