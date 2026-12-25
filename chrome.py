@@ -28,6 +28,7 @@ _CSS = f"""<style>
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
 .stAppHeader, header[data-testid="stHeader"], [data-testid="stBottom"] {{ display: none !important; }}
 .stAppViewContainer {{ top: 0 !important; }}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] * {{ color: #5A5C57 !important; opacity: 1 !important; }}
 html body .stApp .stMainBlockContainer.block-container {{ padding-top: {TOP_H + 16}px !important; }}
 #pg-bar, #sv-nav {{
     position: fixed; left: 0; right: 0; display: flex; align-items: center; box-sizing: border-box;

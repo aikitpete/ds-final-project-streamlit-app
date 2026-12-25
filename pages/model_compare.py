@@ -176,9 +176,9 @@ for run in runs:
     cells.append(_flat(f"""
         <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:10px">
           <div style="background:#141414;color:#FFFFFF;padding:16px 20px 14px">
-            <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">PHOTOS PROCESSED</div>
+            <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">PHOTOS PROCESSED</div>
             <div class="hv-h1" style="font-size:44px;line-height:1;color:#FFFFFF">{len(items)}</div>
-            <div style="font-size:12px;color:#5A5C57">{len(assessed)} assessed · {len(items) - len(assessed)} no person detected</div>
+            <div style="font-size:12px;color:#9B9D97">{len(assessed)} assessed · {len(items) - len(assessed)} no person detected</div>
           </div>
           <div style="background:{exc_bg};color:#141414;border:1px solid #141414;padding:16px 20px 14px">
             <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#3A3B30">PPE EXCEPTIONS FLAGGED</div>
@@ -186,9 +186,9 @@ for run in runs:
             <div style="font-size:12px;color:#3A3B30">{"photos with at least one finding" if non_items else "none at this threshold"}</div>
           </div>
           <div style="background:#FFFFFF;color:#141414;border:1px solid #C4C6C0;padding:16px 20px 14px">
-            <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">IMAGE COMPLIANCE</div>
+            <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">IMAGE COMPLIANCE</div>
             <div class="hv-h1" style="font-size:44px;line-height:1">{rate}%</div>
-            <div style="font-size:12px;color:#5A5C57">{len(assessed)} of {len(items)} photos assessed at this threshold</div>
+            <div style="font-size:12px;color:#9B9D97">{len(assessed)} of {len(items)} photos assessed at this threshold</div>
           </div>
         </div>
     """))

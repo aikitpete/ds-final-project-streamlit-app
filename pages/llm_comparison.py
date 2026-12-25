@@ -32,8 +32,8 @@ st.markdown(
 .falcon-caption {
   text-align: center;
   font-family: 'IBM Plex Mono', monospace;
-  font-size: 11px;
-  color: #71736D;
+  font-size: 11.5px;
+  color: #5A5C57;
   padding: 8px 16px 0;
   white-space: nowrap;
   overflow: hidden;

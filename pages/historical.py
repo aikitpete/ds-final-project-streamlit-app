@@ -210,19 +210,19 @@ else:
     with t1:
         st.markdown(f"""
         <div style="background:#141414;color:#FFFFFF;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">PHOTOS IN TIMELINE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">PHOTOS IN TIMELINE</div>
           <div class="hv-h1" style="font-size:40px;line-height:1.3;color:#FFFFFF">{len(manifest)}</div>
         </div>""", unsafe_allow_html=True)
     with t2:
         st.markdown(f"""
         <div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">DATE RANGE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">DATE RANGE</div>
           <div class="hv-h1" style="font-size:34px;line-height:1.3;margin-top:10px">{date_range_txt}</div>
         </div>""", unsafe_allow_html=True)
     with t3:
         st.markdown(f"""
         <div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">COMPLIANCE CHANGE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">COMPLIANCE CHANGE</div>
           <div class="hv-h1" style="font-size:40px;line-height:1.3">{delta_txt}</div>
 
         </div>""", unsafe_allow_html=True)
@@ -338,7 +338,7 @@ else:
             with ac1:
                 st.markdown(f"""
                 <div style="background:#141414;color:#FFFFFF;padding:14px 18px;height:100%">
-                  <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">DAY COMPLIANCE</div>
+                  <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">DAY COMPLIANCE</div>
                   <div class="hv-h1" style="font-size:32px;line-height:1;color:#FFFFFF">{day_pct if day_pct is not None else '—'}{'%' if day_pct is not None else ''}</div>
                 </div>""", unsafe_allow_html=True)
             with ac2:
