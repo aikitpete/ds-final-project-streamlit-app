@@ -193,7 +193,7 @@ def verdict_badge(verdict):
     meta = badge_for(verdict)
     kind = "check" if verdict == "ok" else "warn" if verdict == "non" else "cross"
     icon = icon_svg(kind, meta["fg"], 11, 2.6)
-    return (f'<span style="display:inline-flex;align-items:center;gap:5px;font-size:10.5px;'
+    return (f'<span style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;'
             f'font-weight:700;letter-spacing:.5px;padding:2px 7px;background:{meta["bg"]};'
             f'color:{meta["fg"]};border:1px solid {meta["border"]};white-space:nowrap">'
             f'{icon}{meta["label"]}</span>')

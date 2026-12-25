@@ -103,7 +103,7 @@ st.markdown(
   <!-- FALCON -->
   <div class="falcon-box">
     <div class="falcon-box-inner">
-      <div class="hv-mono" style="font-size:11px;letter-spacing:1.2px;color:#71736D;margin-bottom:6px">FALCON PERCEPTION</div>
+      <div class="hv-mono" style="font-size:11px;letter-spacing:1.2px;color:#5A5C57;margin-bottom:6px">FALCON PERCEPTION</div>
       <div class="hv-h1" style="font-size:18px;color:#141414;margin-bottom:8px">Falcon Perception</div>
       <div style="font-size:12.8px;color:#141414;line-height:1.6;margin-bottom:12px">
         A 0.6B-parameter Small Language Model (SLM) that lives in the gap between
@@ -112,12 +112,12 @@ st.markdown(
         object name like <span class="hv-mono" style="background:#FFFFFF;border:1px solid #C4C6C0;padding:1px 5px;font-size:11.5px">"construction helmet"</span>,
         and the model will draw a bounding box on top of your image.
       </div>
-      <div class="hv-mono" style="font-size:10.5px;letter-spacing:.8px;color:#5FBC73;margin-bottom:4px">PROS</div>
+      <div class="hv-mono" style="font-size:11.5px;letter-spacing:.8px;color:#5FBC73;margin-bottom:4px">PROS</div>
       <ul style="margin:0 0 10px 18px;padding:0;font-size:12.5px;color:#141414;line-height:1.6">
         <li>Uses language — could describe anything</li>
         <li>Pretty accurate</li>
       </ul>
-      <div class="hv-mono" style="font-size:10.5px;letter-spacing:.8px;color:#EC5B4C;margin-bottom:4px">CONS</div>
+      <div class="hv-mono" style="font-size:11.5px;letter-spacing:.8px;color:#EC5B4C;margin-bottom:4px">CONS</div>
       <ul style="margin:0 0 0 18px;padding:0;font-size:12.5px;color:#141414;line-height:1.6">
         <li>Language can be ambiguous, hard to detect negative classes</li>
         <li>Can only detect one class per run / pass</li>
@@ -127,7 +127,7 @@ st.markdown(
   </div>
   <!-- YOLO -->
   <div class="yolo-box"><div class="yolo-box-inner">
-    <div class="hv-mono" style="font-size:11px;letter-spacing:1.2px;color:#9B9D97;margin-bottom:6px">YOLO</div>
+    <div class="hv-mono" style="font-size:11px;letter-spacing:1.2px;color:#5A5C57;margin-bottom:6px">YOLO</div>
     <div class="hv-h1" style="font-size:18px;color:#FFFFFF;margin-bottom:8px">YOLO</div>
     <div class="yolo-body" style="margin-bottom:12px">
       YOLO is a small, fast object detector trained to find specific things it has seen before —
@@ -136,20 +136,20 @@ st.markdown(
       what it was trained on: if you want it to find something new, you need to collect examples
       and train it again.
     </div>
-    <div class="hv-mono" style="font-size:10.5px;letter-spacing:.8px;color:#EFE600;margin-bottom:4px">PROS</div>
+    <div class="hv-mono" style="font-size:11.5px;letter-spacing:.8px;color:#EFE600;margin-bottom:4px">PROS</div>
     <ul style="margin:0 0 10px 18px;padding:0;font-size:12.5px;color:#E4E5E2;line-height:1.6">
       <li>Multi-class in one pass</li>
       <li>Fast and light</li>
       <li>Reliable on the things it was trained for</li>
     </ul>
-    <div class="hv-mono" style="font-size:10.5px;letter-spacing:.8px;color:#9B9D97;margin-bottom:4px">CONS</div>
+    <div class="hv-mono" style="font-size:11.5px;letter-spacing:.8px;color:#5A5C57;margin-bottom:4px">CONS</div>
     <ul style="margin:0 0 0 18px;padding:0;font-size:12.5px;color:#E4E5E2;line-height:1.6">
       <li>Needs training data</li>
       <li>Only knows classes it was trained on</li>
     </ul>
   </div></div>
 </div>
-<div class="hv-mono" style="font-size:11px;color:#71736D;margin-bottom:6px">All 10 images below are side-by-side renders from <span style="color:#141414">falcon/outputs/comparison</span> (fallback <span style="color:#141414">falcon/output/comparison</span>). Detections for the table are read from <span style="color:#141414">falcon/outputs/yolov26spv/&lt;image&gt;/detections.json</span>.</div>
+<div class="hv-mono" style="font-size:11px;color:#5A5C57;margin-bottom:6px">All 10 images below are side-by-side renders from <span style="color:#141414">falcon/outputs/comparison</span> (fallback <span style="color:#141414">falcon/output/comparison</span>). Detections for the table are read from <span style="color:#141414">falcon/outputs/yolov26spv/&lt;image&gt;/detections.json</span>.</div>
 """,
     unsafe_allow_html=True,
 )
@@ -207,7 +207,7 @@ if not image_paths:
 st.markdown(
     f'<div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">'
     f'<div class="hv-h1" style="font-size:20px">Gallery — Falcon vs YOLO</div>'
-    f'<div class="hv-mono" style="font-size:11px;color:#71736D">{len(image_paths)} comparisons</div>'
+    f'<div class="hv-mono" style="font-size:11px;color:#5A5C57">{len(image_paths)} comparisons</div>'
     f"</div>",
     unsafe_allow_html=True,
 )
@@ -260,7 +260,7 @@ st.markdown("<hr style='margin:18px 0'/>", unsafe_allow_html=True)
 # ---- Detection table — simple counts per class per model ----
 st.markdown('<div class="hv-h1" style="font-size:18px;margin-bottom:4px">Detections per class</div>', unsafe_allow_html=True)
 st.markdown(
-    '<div style="font-size:12px;color:#71736D;margin-bottom:10px">How many boxes each model found in each class for the selected image. '
+    '<div style="font-size:12px;color:#5A5C57;margin-bottom:10px">How many boxes each model found in each class for the selected image. '
     "YOLO = <span class=\"hv-mono\" style=\"font-size:11px;color:#141414\">yolov26spv/*.json</span> · "
     "Falcon = <span class=\"hv-mono\" style=\"font-size:11px;color:#141414\">falcon/*.json</span> · "
     "Gemini = <span class=\"hv-mono\" style=\"font-size:11px;color:#141414\">gemini/*.json</span> (9-class: person/helmet/gloves/boots/vest + no hardhat/no safety vest/no gloves/no boots).</div>",

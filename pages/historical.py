@@ -210,19 +210,19 @@ else:
     with t1:
         st.markdown(f"""
         <div style="background:#141414;color:#FFFFFF;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">PHOTOS IN TIMELINE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">PHOTOS IN TIMELINE</div>
           <div class="hv-h1" style="font-size:40px;line-height:1.3;color:#FFFFFF">{len(manifest)}</div>
         </div>""", unsafe_allow_html=True)
     with t2:
         st.markdown(f"""
         <div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#71736D">DATE RANGE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">DATE RANGE</div>
           <div class="hv-h1" style="font-size:34px;line-height:1.3;margin-top:10px">{date_range_txt}</div>
         </div>""", unsafe_allow_html=True)
     with t3:
         st.markdown(f"""
         <div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:16px 20px 14px;min-height:{_TILE_MIN_HEIGHT}">
-          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#71736D">COMPLIANCE CHANGE</div>
+          <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">COMPLIANCE CHANGE</div>
           <div class="hv-h1" style="font-size:40px;line-height:1.3">{delta_txt}</div>
 
         </div>""", unsafe_allow_html=True)
@@ -338,7 +338,7 @@ else:
             with ac1:
                 st.markdown(f"""
                 <div style="background:#141414;color:#FFFFFF;padding:14px 18px;height:100%">
-                  <div class="hv-mono" style="font-size:10px;letter-spacing:1.5px;color:#9B9D97">DAY COMPLIANCE</div>
+                  <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">DAY COMPLIANCE</div>
                   <div class="hv-h1" style="font-size:32px;line-height:1;color:#FFFFFF">{day_pct if day_pct is not None else '—'}{'%' if day_pct is not None else ''}</div>
                 </div>""", unsafe_allow_html=True)
             with ac2:
@@ -358,9 +358,9 @@ else:
                     )
                 st.markdown(f"""
                 <div style="background:#FFFFFF;border:1px solid #C4C6C0;height:100%">
-                  <div class="hv-mono" style="font-size:10px;letter-spacing:1.5px;color:#71736D;padding:8px 12px 0">
+                  <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57;padding:8px 12px 0">
                     MISSING PPE THIS DAY</div>
-                  {missing_rows_html or "<div style='padding:8px 12px;font-size:12.5px;color:#71736D'>Nothing missing -- fully compliant.</div>"}
+                  {missing_rows_html or "<div style='padding:8px 12px;font-size:12.5px;color:#5A5C57'>Nothing missing -- fully compliant.</div>"}
                 </div>""", unsafe_allow_html=True)
 
             st.markdown("<div style='height:10px'></div>", unsafe_allow_html=True)
@@ -383,9 +383,9 @@ else:
                     # border instead of sitting flush against it.
                     st.markdown(
                         f'<div style="padding-bottom:14px">'
-                        f'<div class="hv-mono" style="font-size:10.5px;color:#4A4B47">{_fmt_dt(r["dt"])}</div>'
+                        f'<div class="hv-mono" style="font-size:11.5px;color:#4A4B47">{_fmt_dt(r["dt"])}</div>'
                         f'{vh.verdict_badge(r["assessment"]["verdict"])}'
-                        + (f'<div style="font-size:11px;color:#71736D">{r["caption"]}</div>' if r["caption"] else "")
+                        + (f'<div style="font-size:11px;color:#5A5C57">{r["caption"]}</div>' if r["caption"] else "")
                         + '</div>',
                         unsafe_allow_html=True,
                     )
@@ -563,10 +563,10 @@ with st.expander("", icon=":material/settings:", expanded=not manifest):
               <img src="data:image/jpeg;base64,{vh.b64_image(thumb, max_dim=320)}"
                    style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"/>
               <div style="padding:6px 8px;display:flex;flex-direction:column;gap:4px">
-                <span class="hv-mono" style="font-size:10.5px;color:#4A4B47">{_fmt_dt(r['dt']) or r['date_str'] or 'no date'}</span>
+                <span class="hv-mono" style="font-size:11.5px;color:#4A4B47">{_fmt_dt(r['dt']) or r['date_str'] or 'no date'}</span>
                 {vh.verdict_badge(assessment["verdict"])}
                 {'<span class="hv-mono" style="font-size:10px;color:#1B7A3D">✓ MANUALLY CORRECTED</span>' if r["is_corrected"] else ''}
-                {f'<span style="font-size:11px;color:#71736D">{r["caption"]}</span>' if r["caption"] else ""}
+                {f'<span style="font-size:11px;color:#5A5C57">{r["caption"]}</span>' if r["caption"] else ""}
               </div>
             </div>
             """, unsafe_allow_html=True)

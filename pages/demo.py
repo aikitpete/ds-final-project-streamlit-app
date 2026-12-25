@@ -305,7 +305,7 @@ def caption_html(key, pad="7px 9px 9px", sep=True, min_height=46):
     if text is None:
         if not gemini_caption.api_key():
             return ""
-        body = '<span style="color:#71736D">⟳ describing…</span>'
+        body = '<span style="color:#5A5C57">⟳ describing…</span>'
     else:
         body = text
     border = "border-top:1px solid #E4E5E2;" if sep else ""
@@ -326,9 +326,9 @@ if st.session_state.view == "results":
     st.markdown(f"""
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
       <div style="background:#141414;color:#FFFFFF;padding:16px 20px 14px">
-        <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#9B9D97">PHOTOS PROCESSED</div>
+        <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">PHOTOS PROCESSED</div>
         <div class="hv-h1" style="font-size:48px;line-height:1;color:#FFFFFF">{len(items)}</div>
-        <div style="font-size:12px;color:#9B9D97">{len(assessed)} assessed · {len(items) - len(assessed)} no person detected</div>
+        <div style="font-size:12px;color:#5A5C57">{len(assessed)} assessed · {len(items) - len(assessed)} no person detected</div>
       </div>
       <div style="background:{exc_bg};color:#141414;border:1px solid #141414;padding:16px 20px 14px">
         <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#3A3B30">PPE EXCEPTIONS FLAGGED</div>
@@ -336,9 +336,9 @@ if st.session_state.view == "results":
         <div style="font-size:12px;color:#3A3B30">{"photos with at least one finding" if non_items else "none at this threshold"}</div>
       </div>
       <div style="background:#FFFFFF;color:#141414;border:1px solid #C4C6C0;padding:16px 20px 14px">
-        <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#71736D">IMAGE COMPLIANCE</div>
+        <div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57">IMAGE COMPLIANCE</div>
         <div class="hv-h1" style="font-size:48px;line-height:1">{rate}%</div>
-        <div style="font-size:12px;color:#71736D">{len(assessed)} of {len(items)} photos assessed at this threshold</div>
+        <div style="font-size:12px;color:#5A5C57">{len(assessed)} of {len(items)} photos assessed at this threshold</div>
       </div>
     </div>
     """, unsafe_allow_html=True)
@@ -388,7 +388,7 @@ if st.session_state.view == "results":
 
     if not filtered:
         st.markdown('<div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:36px;text-align:center;'
-                     'color:#71736D;font-size:13px">No photos in this batch yet.</div>', unsafe_allow_html=True)
+                     'color:#5A5C57;font-size:13px">No photos in this batch yet.</div>', unsafe_allow_html=True)
     else:
         shown = filtered[:st.session_state.gallery_limit]
         # A fresh st.columns(4) per row of 4 (rather than one st.columns(4)
@@ -454,15 +454,15 @@ if st.session_state.view == "results":
 
     if not rows:
         st.markdown('<div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:28px;text-align:center;'
-                     'color:#71736D;font-size:13px">No rows match these filters.</div>', unsafe_allow_html=True)
+                     'color:#5A5C57;font-size:13px">No rows match these filters.</div>', unsafe_allow_html=True)
     else:
         shown_rows = rows[:st.session_state.row_limit]
         head = ("<tr style='background:#141414;color:#FFFFFF;text-align:left'>"
-                "<th style='padding:8px 12px;font-size:10.5px' class='hv-mono'>FILE</th>"
-                "<th style='padding:8px 12px;font-size:10.5px' class='hv-mono'>WHEN</th>"
-                "<th style='padding:8px 12px;font-size:10.5px' class='hv-mono'>PERSON</th>"
-                "<th style='padding:8px 12px;font-size:10.5px' class='hv-mono'>FINDING</th>"
-                "<th style='padding:8px 12px;font-size:10.5px;text-align:right' class='hv-mono'>CONF</th></tr>")
+                "<th style='padding:8px 12px;font-size:11.5px' class='hv-mono'>FILE</th>"
+                "<th style='padding:8px 12px;font-size:11.5px' class='hv-mono'>WHEN</th>"
+                "<th style='padding:8px 12px;font-size:11.5px' class='hv-mono'>PERSON</th>"
+                "<th style='padding:8px 12px;font-size:11.5px' class='hv-mono'>FINDING</th>"
+                "<th style='padding:8px 12px;font-size:11.5px;text-align:right' class='hv-mono'>CONF</th></tr>")
         body = ""
         for r in shown_rows:
             fg = "#B02A20" if r["verdict"] == "non-compliant" else "#1B7A3D"
@@ -589,7 +589,7 @@ else:
             desc = caption_html(it["key"], pad="4px 14px 10px", sep=False, min_height=0)
             if desc:
                 st.markdown(f'<div style="background:#FFFFFF;border:1px solid #C4C6C0;margin-top:10px">'
-                             f'<div class="hv-mono" style="font-size:10px;letter-spacing:1.5px;color:#71736D;'
+                             f'<div class="hv-mono" style="font-size:11px;letter-spacing:1.5px;color:#5A5C57;'
                              f'padding:8px 14px 0">SCENE DESCRIPTION</div>{desc}</div>', unsafe_allow_html=True)
 
             if a["persons"]:
@@ -620,7 +620,7 @@ else:
             for meta in detector.CLASS_META.values()
         )
         st.markdown(f'<div style="background:#FFFFFF;border:1px solid #C4C6C0;padding:8px 14px;font-size:11.5px;'
-                     f'margin-top:10px"><span class="hv-mono" style="font-size:10px;color:#71736D;margin-right:10px">'
+                     f'margin-top:10px"><span class="hv-mono" style="font-size:10px;color:#5A5C57;margin-right:10px">'
                      f'CLASS COLOURS</span>{legend}</div>', unsafe_allow_html=True)
 
     with right:
@@ -637,7 +637,7 @@ else:
             for slot in ("hardhat", "vest", "mask", "gloves", "boots"):
                 st_ = p["status"][slot]
                 if st_["state"] == "notvisible":
-                    label, fg = "not visible", "#9B9D97"
+                    label, fg = "not visible", "#5A5C57"
                 elif st_["state"] == "present":
                     label, fg = "present", "#1B7A3D"
                 else:
@@ -651,7 +651,7 @@ else:
             st.markdown(f"""
             <div style="background:#FFFFFF;border:{border};margin-bottom:10px">
               <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #E4E5E2">
-                <span class="hv-h1" style="font-size:17px">Person {pi + 1} <span class="hv-mono" style="font-size:11px;color:#71736D;font-weight:400">conf {p['conf']:.2f}</span></span>
+                <span class="hv-h1" style="font-size:17px">Person {pi + 1} <span class="hv-mono" style="font-size:11px;color:#5A5C57;font-weight:400">conf {p['conf']:.2f}</span></span>
                 {vh.verdict_badge(p['verdict'])}
               </div>
               {rows_html}
